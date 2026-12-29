@@ -2,6 +2,8 @@
 
 _Project information_        
 [![MIT License](https://img.shields.io/badge/License-MIT-blue)](https://opensource.org/licenses/MIT)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![Supported JVM Versions](https://img.shields.io/badge/JVM-11+-brightgreen.svg?&logo=openjdk)
 ![Top languaje](https://img.shields.io/github/languages/top/oscar-besga-panel/JedisExtraUtils)
 [![Wiki](https://badgen.net/badge/icon/wiki?icon=wiki&label)](https://github.com/oscar-besga-panel/JedisExtraUtils/wiki)
 [![OpenHub](https://badgen.net/badge/%20/openhub/purple?icon=awesome)](https://openhub.net/p/JedisExtraUtils)
@@ -92,6 +94,7 @@ Also, you will find a little Groovy and a docker composer to setup a testing red
 
 | Library version | Jedis version | JDK Version | Pool Used         |
 |-----------------|---------------|-------------|-------------------|
+| 8.1.0           | 8.1.0         | JDK11       | UnifiedRedis (1)  |
 | 7.4.1           | 7.4.1         | JDK11       | UnifiedRedis (1)  |
 | 7.3.0           | 7.3.X         | JDK11       | UnifiedRedis (1)  |
 | 7.0.0           | 7.0.X         | JDK11       | JedisPool         |

@@ -1,12 +1,14 @@
 plugins {
     id 'java'
+    id 'java-library'
     id 'jacoco'
     id 'maven-publish'
     id 'com.github.johnrengelman.shadow' version "${shadowVersion}"
+    id 'com.vanniktech.maven.publish' version '0.30.0' // check for latest 0.x release compatible with your Gradle version
 }
 
-group 'org.oba.jedis.extra.utils'
-version "${projectVersion}"
+group = 'io.github.oscar-besga-panel'
+version "${version}"
 
 sourceCompatibility = "${javaVersion}"
 targetCompatibility = "${javaVersion}"
@@ -38,25 +40,15 @@ dependencies {
 }
 
 jacocoTestReport {
+    dependsOn test
     reports {
         xml.required = true
-        html.required = false
+        html.required = true
         csv.required = false
     }
 }
 
-publishing {
-    repositories {
-        maven {
-            name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/oscar-besga-panel/JedisExtraUtils")
-            credentials {
-                username = System.getenv("GITHUB_ACTOR")
-                password = System.getenv("GITHUB_TOKEN")
-            }
-        }
-    }
-}
+check.dependsOn jacocoTestReport
 
 shadowJar {
     manifest {
@@ -64,4 +56,39 @@ shadowJar {
     }
 }
 
-check.dependsOn jacocoTestReport
+mavenPublishing {
+    // Publishes to the new Sonatype Central Portal.
+    // Pass `true` (i.e., publishToMavenCentral(true)) for automatic publishing,
+    // or omit it for USER_MANAGED (manual release in the Central Portal UI).
+    publishToMavenCentral()
+
+    // Automatically signs all publications using GPG
+    signAllPublications()
+
+    // Maven coordinates and POM metadata (required by Maven Central)
+    coordinates(group.toString(), 'org.oba.jedis.extra.utils', version.toString())
+
+    pom {
+        name = 'Jedis Extra Utils'
+        description = 'A Jedis/Redis library with locks, semaphores, rate limiters, collections, cache...'
+        url = 'https://github.com/oscar-besga-panel/JedisExtraUtils'
+        licenses {
+            license {
+                name = 'MIT License'
+                url = 'https://mit-license.org/'
+            }
+        }
+        developers {
+            developer {
+                id = 'oscar-besga-panel'
+                name = 'Oscar Besga'
+            }
+        }
+
+        scm {
+            url = 'https://github.com/oscar-besga-panel/JedisExtraUtils'
+            connection = 'scm:git:git://github.com/oscar-besga-panel/JedisExtraUtils.git'
+            developerConnection = 'scm:git:ssh://git@github.com/oscar-besga-panel/JedisExtraUtils'
+        }
+    }
+}

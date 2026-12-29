@@ -45,11 +45,11 @@ public class JedisPoolToUnifiedRedisTest {
             LOGGER.debug("executing command {} from commandObject {}", tmp, commandObject);
             return "PONG";
         });
-        UnifiedJedis redisClient = JedisPoolToUnifiedRedis.asUnifiedJedis(jedisPool);
+        UnifiedJedis redisClient = new JedisPoolToUnifiedRedis(jedisPool);
         String result = redisClient.ping();
         LOGGER.debug("result {}", result);
         verify(connection, times(1)).executeCommand(any(CommandObject.class));
-        verify(jedis, times(2)).close();
+        verify(jedis, times(1)).close();
         assertTrue("PING".equalsIgnoreCase(launchedCommand.get()));
         assertTrue(result != null && !result.isEmpty());
         assertTrue("PONG".equalsIgnoreCase(result));

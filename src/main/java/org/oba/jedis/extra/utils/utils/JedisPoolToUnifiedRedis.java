@@ -10,18 +10,20 @@ import redis.clients.jedis.providers.ConnectionProvider;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-public class JedisPoolToUnifiedRedis {
+public class JedisPoolToUnifiedRedis extends UnifiedJedis {
 
-    private static Logger LOGGER = LoggerFactory.getLogger(JedisPoolToUnifiedRedis.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(JedisPoolToUnifiedRedis.class);
 
 
-    public static UnifiedJedis asUnifiedJedis(JedisPool jedisPool) {
-        ConnectionProviderForUnifiedRedis connectionProviderForUnifiedRedis = new ConnectionProviderForUnifiedRedis(jedisPool);
-        UnifiedJedis unifiedJedis = new UnifiedJedis(connectionProviderForUnifiedRedis);
-        return unifiedJedis;
+    public JedisPoolToUnifiedRedis(JedisPool jedisPool) {
+        this(jedisPool, RedisProtocol.RESP3);
     }
 
-    private static class ConnectionProviderForUnifiedRedis implements ConnectionProvider {
+    public JedisPoolToUnifiedRedis(JedisPool jedisPool, RedisProtocol protocol) {
+        super(new ConnectionProviderForUnifiedRedis(jedisPool), protocol);
+    }
+
+    static class ConnectionProviderForUnifiedRedis implements ConnectionProvider {
 
         private final JedisPool jedisPool;
         private final boolean closeJedisPoolOnClosingUnifiedJedis;
@@ -73,7 +75,7 @@ public class JedisPoolToUnifiedRedis {
 
     }
 
-    public static class ConnectionProxyMethodHandler implements MethodHandler {
+    static class ConnectionProxyMethodHandler implements MethodHandler {
 
         private final Jedis jedis;
         private final Connection connection;

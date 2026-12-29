@@ -1,2 +1,2 @@
-rootProject.name = 'JedisExtraUtils'
+rootProject.name = 'org.oba.jedis.extra.utils' // for JedisExtraUtils
 

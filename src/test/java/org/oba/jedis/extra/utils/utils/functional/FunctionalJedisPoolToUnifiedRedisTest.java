@@ -38,7 +38,7 @@ public class FunctionalJedisPoolToUnifiedRedisTest {
         JedisClientConfig jedisClientConfig = jtfTest.newJedisClientConfig();
         JedisPool jedisPool = new JedisPool(hostAndPort, jedisClientConfig);
         LOGGER.debug("jedis pool create to hostAndPort {}", hostAndPort);
-        UnifiedJedis redisClient = JedisPoolToUnifiedRedis.asUnifiedJedis(jedisPool);
+        UnifiedJedis redisClient = new JedisPoolToUnifiedRedis(jedisPool);
         String result = redisClient.ping();
         jedisPool.close();
         LOGGER.debug("result {}", result);
