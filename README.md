@@ -7,6 +7,7 @@ _Project information_
 ![Top languaje](https://img.shields.io/github/languages/top/oscar-besga-panel/JedisExtraUtils)
 [![Wiki](https://badgen.net/badge/icon/wiki?icon=wiki&label)](https://github.com/oscar-besga-panel/JedisExtraUtils/wiki)
 [![OpenHub](https://badgen.net/badge/%20/openhub/purple?icon=awesome)](https://openhub.net/p/JedisExtraUtils)
+[![Maven Central Version](https://img.shields.io/maven-central/v/io.github.oscar-besga-panel/org.oba.jedis.extra.utils)](https://central.sonatype.com/artifact/io.github.oscar-besga-panel/org.oba.jedis.extra.utils)
 
 _Current Build_  
 ![Issues](https://img.shields.io/github/issues/oscar-besga-panel/InterruptingJedisLocks)
@@ -106,6 +107,9 @@ Also, you will find a little Groovy and a docker composer to setup a testing red
 The Redis server version will be from 6.0 to the latest one, as it is compatible with all the jedis versions used in this project.
 
 * (1) _UnifiedRedis can be RedisClient, RedisSentinelClient, RedisClusterClient, MultiDBClient and deprecated ones ( JedisPooled, JedisCluster, JedisSentineled)_
+
+On maven central: https://central.sonatype.com/artifact/io.github.oscar-besga-panel/org.oba.jedis.extra.utils/overview
+
 
 ## Miscelanea
 
