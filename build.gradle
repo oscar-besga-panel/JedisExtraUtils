@@ -6,6 +6,7 @@ plugins {
     id 'com.github.johnrengelman.shadow' version "${shadowVersion}"
     id 'com.vanniktech.maven.publish' version '0.30.0' // check for latest 0.x release compatible with your Gradle version
 }
+import com.vanniktech.maven.publish.SonatypeHost
 
 group = 'io.github.oscar-besga-panel'
 version "${version}"
@@ -57,15 +58,10 @@ shadowJar {
 }
 
 mavenPublishing {
-    // Publishes to the new Sonatype Central Portal.
-    // Pass `true` (i.e., publishToMavenCentral(true)) for automatic publishing,
-    // or omit it for USER_MANAGED (manual release in the Central Portal UI).
-    publishToMavenCentral()
+    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
 
-    // Automatically signs all publications using GPG
     signAllPublications()
 
-    // Maven coordinates and POM metadata (required by Maven Central)
     coordinates(group.toString(), 'org.oba.jedis.extra.utils', version.toString())
 
     pom {
