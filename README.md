@@ -10,7 +10,6 @@ _Project information_
 
 _Current Build_  
 ![Issues](https://img.shields.io/github/issues/oscar-besga-panel/InterruptingJedisLocks)
-[![codecov](https://codecov.io/gh/oscar-besga-panel/JedisExtraUtils/branch/master/graph/badge.svg?token=ED9XKSC2F7)](https://codecov.io/gh/oscar-besga-panel/JedisExtraUtils)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/010964cad8f94b07838e53aa41259792)](https://app.codacy.com/gh/oscar-besga-panel/JedisExtraUtils/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 
 _Project clone into [Valkey-Java-Extrautils](https://github.com/oscar-besga-panel/valkey-java-extrautils) , which uses [valkey-java](https://github.com/valkey-io/valkey-java); for [Valkey](https://valkey.io/)_  
@@ -94,7 +93,7 @@ Also, you will find a little Groovy and a docker composer to setup a testing red
 
 | Library version | Jedis version | JDK Version | Pool Used         |
 |-----------------|---------------|-------------|-------------------|
-| 8.1.0           | 8.1.0         | JDK11       | UnifiedRedis (1)  |
+| 8.10.2          | 8.10         | JDK11       | UnifiedRedis (1)  |
 | 7.4.1           | 7.4.1         | JDK11       | UnifiedRedis (1)  |
 | 7.3.0           | 7.3.X         | JDK11       | UnifiedRedis (1)  |
 | 7.0.0           | 7.0.X         | JDK11       | JedisPool         |
